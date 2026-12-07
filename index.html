@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101014" />
+  <meta name="description" content="OfferForge AI turns what you sell into a clear, value-stacked offer with an ethical guarantee and ready-to-send pitch." />
+  <title>OfferForge AI — Grand Slam Offer Generator</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #101014;
+      color: #f4f1ec;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-image: radial-gradient(ellipse at 14% 0%, rgba(124, 92, 255, .16), transparent 35%), radial-gradient(ellipse at 90% 30%, rgba(247, 153, 72, .08), transparent 33%);
+    }
+    .glass { background: rgba(26, 26, 33, .82); border: 1px solid rgba(255,255,255,.09); box-shadow: 0 24px 80px rgba(0,0,0,.22); backdrop-filter: blur(18px); }
+    .soft-card { background: linear-gradient(145deg, rgba(34,34,43,.92), rgba(23,23,30,.94)); border: 1px solid rgba(255,255,255,.08); }
+    .muted { color: #a7a5b3; }
+    .eyebrow { letter-spacing: .16em; text-transform: uppercase; font-size: .68rem; font-weight: 800; color: #aaa2ff; }
+    .field { width:100%; border:1px solid rgba(255,255,255,.12); border-radius:14px; background:#15151c; color:#f4f1ec; padding:13px 14px; outline:none; transition:border-color .2s, box-shadow .2s; }
+    .field::placeholder { color:#666574; }
+    .field:focus { border-color:#9b8cff; box-shadow:0 0 0 3px rgba(155,140,255,.14); }
+    .primary-btn { background:linear-gradient(110deg,#9a82ff,#7059e8); color:white; box-shadow:0 10px 30px rgba(121,94,239,.24); transition:transform .18s, filter .18s; }
+    .primary-btn:hover { filter:brightness(1.08); transform:translateY(-1px); }
+    .secondary-btn { border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.045); color:#eeeaf7; transition:background .18s,border-color .18s; }
+    .secondary-btn:hover { background:rgba(255,255,255,.09); border-color:rgba(255,255,255,.24); }
+    .accent-dot { width:8px; height:8px; border-radius:999px; background:#9b88ff; box-shadow:0 0 16px #9b88ff; display:inline-block; }
+    .output-copy { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.65; color:#e9e6ef; }
+    .bonus-number { display:grid; place-items:center; height:30px; width:30px; border-radius:10px; background:rgba(150,129,255,.15); color:#c2b7ff; font-weight:800; font-size:.78rem; flex:0 0 auto; }
+    .toast { position:fixed; left:50%; bottom:24px; transform:translate(-50%, 16px); opacity:0; pointer-events:none; background:#292634; border:1px solid rgba(255,255,255,.14); color:#fff; padding:11px 16px; border-radius:12px; font-size:.88rem; box-shadow:0 12px 40px #0008; z-index:50; transition:all .22s; max-width:calc(100vw - 32px); text-align:center; }
+    .toast.show { transform:translate(-50%,0); opacity:1; }
+    .toggle { appearance:none; width:42px; height:24px; background:#44414e; border-radius:999px; position:relative; cursor:pointer; transition:background .2s; flex:0 0 auto; }
+    .toggle::after { content:""; height:18px; width:18px; position:absolute; top:3px; left:3px; background:white; border-radius:50%; transition:transform .2s; }
+    .toggle:checked { background:#8b75f4; }
+    .toggle:checked::after { transform:translateX(18px); }
+    .toggle:focus-visible { outline:2px solid #c2b7ff; outline-offset:3px; }
+    .divider { height:1px; background:rgba(255,255,255,.08); }
+    .shine { background:linear-gradient(100deg,#fff 10%,#c9c0ff 47%,#f7bb86 90%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .result-card { animation:rise .35s ease both; }
+    @keyframes rise { from { opacity:0; transform:translateY(9px); } to { opacity:1; transform:translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- Ecosystem cross-promotion: header -->
+    <div class="flex flex-col gap-2 border-b border-white/10 py-3 text-xs sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex items-center gap-2 font-semibold text-white/80">
+        <span class="h-2 w-2 rounded-full bg-violet-400"></span>
+        <span>Palicho Studio Ecosystem</span>
+        <span class="hidden text-white/25 sm:inline">/</span>
+        <span class="hidden text-white/45 sm:inline">Tools for building better businesses</span>
+      </div>
+      <nav aria-label="Palicho Studio Ecosystem links" class="flex items-center gap-4 text-white/60">
+        <a class="transition hover:text-white" href="https://github.io" target="_blank" rel="noopener noreferrer">Palicho AI <span aria-hidden="true">↗</span></a>
+        <a class="transition hover:text-white" href="https://netlify.app" target="_blank" rel="noopener noreferrer">SabiSales <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+
+    <header class="py-8 sm:py-12">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <a href="#top" class="flex items-center gap-3" aria-label="OfferForge AI home">
+          <span class="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-violet-400 to-indigo-600 text-xl font-black text-white shadow-lg shadow-violet-950/50">O</span>
+          <span class="text-lg font-black tracking-tight">OfferForge <span class="text-violet-300">AI</span></span>
+        </a>
+        <div class="flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/5 px-3 py-1.5 text-xs font-semibold text-emerald-200">
+          <span class="accent-dot !h-1.5 !w-1.5 !bg-emerald-300 !shadow-none"></span>
+          Zero-key mode ready
+        </div>
+      </div>
+      <div id="top" class="mx-auto mt-10 max-w-3xl text-center sm:mt-14">
+        <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-violet-300/20 bg-violet-300/5 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[.16em] text-violet-200">
+          <span aria-hidden="true">✦</span> The Grand Slam Offer Studio
+        </div>
+        <h1 class="text-4xl font-black leading-[1.08] tracking-tight sm:text-6xl">Turn what you sell into an <span class="shine">irresistible offer.</span></h1>
+        <p class="mx-auto mt-5 max-w-2xl text-sm leading-7 text-white/55 sm:text-base">Shape your service into a clear promise, a value-packed stack, and a pitch your best customers can understand in seconds.</p>
+        <p class="mt-3 text-xs text-white/35">Inspired by the $100M Offers value equation · Built to work without an API key</p>
+      </div>
+    </header>
+
+    <main class="grid items-start gap-6 pb-16 lg:grid-cols-[minmax(320px,.88fr)_minmax(0,1.12fr)]">
+      <!-- Input studio -->
+      <section class="glass rounded-3xl p-5 sm:p-7" aria-labelledby="brief-title">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <p class="eyebrow">01 / Your offer brief</p>
+            <h2 id="brief-title" class="mt-2 text-2xl font-extrabold tracking-tight">Start with the basics.</h2>
+            <p class="mt-2 text-sm leading-6 muted">A few details are all the template engine needs.</p>
+          </div>
+          <span class="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-bold text-white/45">~ 30 sec</span>
+        </div>
+
+        <form id="offerForm" class="mt-7 space-y-5">
+          <div>
+            <label for="product" class="mb-2 block text-sm font-semibold text-white/85">What do you sell?</label>
+            <input id="product" name="product" class="field" type="text" maxlength="120" placeholder="e.g. Custom stickers, AI chatbot audit, web design" value="Web design landing page" required />
+            <p class="mt-1.5 text-xs muted">Describe the product or service in plain language.</p>
+          </div>
+          <div>
+            <label for="customer" class="mb-2 block text-sm font-semibold text-white/85">Who is your target customer?</label>
+            <input id="customer" name="customer" class="field" type="text" maxlength="120" placeholder="e.g. Coaches, small shops, busy founders" value="local service businesses" required />
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="price" class="mb-2 block text-sm font-semibold text-white/85">Price</label>
+              <input id="price" name="price" class="field" type="text" maxlength="40" placeholder="e.g. ₦120,000" value="₦120,000" required />
+            </div>
+            <div>
+              <label for="delivery" class="mb-2 block text-sm font-semibold text-white/85">Delivery time</label>
+              <input id="delivery" name="delivery" class="field" type="text" maxlength="60" placeholder="e.g. 5 business days" value="5 business days" required />
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <div class="rounded-2xl border border-violet-300/15 bg-violet-300/[.045] p-4">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <p class="text-sm font-bold">Custom AI generation</p>
+                <p class="mt-1 text-xs leading-5 muted">Optional. Your offer still works instantly without it.</p>
+              </div>
+              <label class="flex items-center gap-2">
+                <span class="sr-only">Enable custom AI generation</span>
+                <input id="aiEnabled" class="toggle" type="checkbox" role="switch" aria-label="Enable custom AI generation" />
+              </label>
+            </div>
+            <div id="aiControls" class="mt-4 hidden space-y-4">
+              <div>
+                <label for="provider" class="mb-2 block text-xs font-semibold text-white/70">AI provider</label>
+                <select id="provider" class="field text-sm">
+                  <option value="gemini">Google Gemini</option>
+                  <option value="openai">OpenAI</option>
+                </select>
+              </div>
+              <div>
+                <label for="apiKey" class="mb-2 block text-xs font-semibold text-white/70">API key</label>
+                <input id="apiKey" class="field text-sm" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your provider API key" />
+              </div>
+              <div>
+                <label for="model" class="mb-2 block text-xs font-semibold text-white/70">Model (optional)</label>
+                <input id="model" class="field text-sm" type="text" maxlength="100" value="gemini-3.8-flash" />
+              </div>
+              <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-white/10 bg-black/15 p-3">
+                <input id="rememberKey" type="checkbox" class="mt-0.5 h-4 w-4 accent-violet-400" />
+                <span><span class="block text-xs font-semibold text-white/85">Remember key on this device</span><span class="mt-1 block text-[11px] leading-5 text-white/45">Stores the key in this browser's localStorage. Leave off on shared devices.</span></span>
+              </label>
+              <p class="text-[11px] leading-5 text-amber-100/65">Security note: browser keys are visible to this device and its browser tools. This is for personal testing only, not a public production deployment. For a public app, proxy AI requests through a secured backend.</p>
+              <p id="keyStatus" class="text-[11px] text-white/45" aria-live="polite">No key saved to this browser.</p>
+            </div>
+          </div>
+
+          <button id="generateBtn" type="submit" class="primary-btn flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-4 text-sm font-extrabold">
+            <span aria-hidden="true">✦</span><span id="generateLabel">Forge my Grand Slam Offer</span><span aria-hidden="true">→</span>
+          </button>
+          <p class="text-center text-[11px] leading-5 text-white/35">No account · No API key required · Your brief stays in this browser unless you choose AI mode</p>
+        </form>
+      </section>
+
+      <!-- Value equation + output -->
+      <section class="space-y-6" aria-label="Offer results">
+        <div class="soft-card rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="eyebrow">The value equation</p>
+              <h2 class="mt-2 text-xl font-extrabold tracking-tight">Make the value feel obvious.</h2>
+            </div>
+            <span class="rounded-full border border-white/10 px-3 py-1.5 text-[10px] font-bold tracking-wide text-white/45">4 VALUE LEVERS</span>
+          </div>
+          <div class="mt-5 grid grid-cols-2 gap-3">
+            <div class="rounded-2xl border border-white/8 bg-black/15 p-3.5">
+              <div class="text-lg" aria-hidden="true">◎</div><p class="mt-2 text-xs font-bold">Dream outcome</p><p class="mt-1 text-[11px] leading-5 muted">Make the desired result crystal clear.</p>
+            </div>
+            <div class="rounded-2xl border border-white/8 bg-black/15 p-3.5">
+              <div class="text-lg" aria-hidden="true">✧</div><p class="mt-2 text-xs font-bold">Perceived likelihood</p><p class="mt-1 text-[11px] leading-5 muted">Show proof, process, and clarity.</p>
+            </div>
+            <div class="rounded-2xl border border-white/8 bg-black/15 p-3.5">
+              <div class="text-lg" aria-hidden="true">↗</div><p class="mt-2 text-xs font-bold">Zero time delay</p><p class="mt-1 text-[11px] leading-5 muted">Help customers reach the first win sooner.</p>
+            </div>
+            <div class="rounded-2xl border border-white/8 bg-black/15 p-3.5">
+              <div class="text-lg" aria-hidden="true">⌁</div><p class="mt-2 text-xs font-bold">Zero effort</p><p class="mt-1 text-[11px] leading-5 muted">Remove friction from getting started.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="emptyState" class="glass rounded-3xl p-8 text-center sm:p-12">
+          <div class="mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-violet-300/20 bg-violet-300/10 text-2xl text-violet-200">✧</div>
+          <h3 class="mt-5 text-xl font-extrabold">Your offer is waiting to be forged.</h3>
+          <p class="mx-auto mt-2 max-w-sm text-sm leading-6 muted">Your headline, four-part bonus stack, guarantee, ethical urgency, and ready-to-send pitches will appear here.</p>
+          <p class="mt-5 text-xs font-semibold text-violet-200/70">Tip: use the sample brief, then press Forge.</p>
+        </div>
+
+        <div id="results" class="hidden space-y-4" aria-live="polite">
+          <div class="flex items-center justify-between gap-3 px-1">
+            <div><p class="eyebrow">02 / Your offer blueprint</p><h2 class="mt-1 text-2xl font-extrabold tracking-tight">Your Grand Slam Offer</h2></div>
+            <span id="modeBadge" class="rounded-full border border-emerald-300/20 bg-emerald-300/5 px-3 py-1.5 text-[10px] font-bold text-emerald-200">TEMPLATE ENGINE</span>
+          </div>
+
+          <article class="result-card glass rounded-3xl p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-3"><p class="eyebrow">01 / Magnetic hook headline</p><span class="text-xs text-white/35">The promise</span></div>
+            <h3 id="headline" class="mt-4 text-2xl font-black leading-tight tracking-tight sm:text-3xl"></h3>
+            <p class="mt-3 text-xs leading-5 muted">Lead with the customer's desired outcome. Keep the promise realistic and deliverable.</p>
+            <button class="secondary-btn mt-4 rounded-xl px-3 py-2 text-xs font-bold" type="button" data-copy="headline">Copy headline</button>
+          </article>
+
+          <article class="result-card glass rounded-3xl p-5 sm:p-6" style="animation-delay:45ms">
+            <div class="flex items-center justify-between gap-3"><p class="eyebrow">02 / Four-part bonus & value stack</p><span class="text-xs text-white/35">More value, less friction</span></div>
+            <div class="mt-4 space-y-3">
+              <div class="flex gap-3 rounded-2xl border border-white/8 bg-black/15 p-3.5"><span class="bonus-number">01</span><div><p class="text-[11px] font-bold uppercase tracking-wider text-violet-200">Dream outcome boost</p><p id="bonus1" class="mt-1.5 text-sm leading-6 text-white/85"></p></div></div>
+              <div class="flex gap-3 rounded-2xl border border-white/8 bg-black/15 p-3.5"><span class="bonus-number">02</span><div><p class="text-[11px] font-bold uppercase tracking-wider text-violet-200">Confidence builder</p><p id="bonus2" class="mt-1.5 text-sm leading-6 text-white/85"></p></div></div>
+              <div class="flex gap-3 rounded-2xl border border-white/8 bg-black/15 p-3.5"><span class="bonus-number">03</span><div><p class="text-[11px] font-bold uppercase tracking-wider text-violet-200">Speed booster</p><p id="bonus3" class="mt-1.5 text-sm leading-6 text-white/85"></p></div></div>
+              <div class="flex gap-3 rounded-2xl border border-white/8 bg-black/15 p-3.5"><span class="bonus-number">04</span><div><p class="text-[11px] font-bold uppercase tracking-wider text-violet-200">Effort remover</p><p id="bonus4" class="mt-1.5 text-sm leading-6 text-white/85"></p></div></div>
+            </div>
+            <button class="secondary-btn mt-4 rounded-xl px-3 py-2 text-xs font-bold" type="button" data-copy="stack">Copy value stack</button>
+          </article>
+
+          <article class="result-card rounded-3xl border border-emerald-300/15 bg-emerald-300/[.045] p-5 sm:p-6" style="animation-delay:90ms">
+            <p class="text-[11px] font-extrabold uppercase tracking-[.16em] text-emerald-200">03 / Bold risk-reversal guarantee</p>
+            <h3 class="mt-3 text-lg font-extrabold">The On-Brief Guarantee</h3>
+            <p id="guarantee" class="output-copy mt-3 text-sm"></p>
+            <p class="mt-3 text-[11px] leading-5 text-emerald-100/45">Only publish a guarantee you can honour. Never promise a customer's revenue or results you cannot control.</p>
+            <button class="secondary-btn mt-4 rounded-xl px-3 py-2 text-xs font-bold" type="button" data-copy="guarantee">Copy guarantee</button>
+          </article>
+
+          <article class="result-card rounded-3xl border border-amber-200/15 bg-amber-200/[.04] p-5 sm:p-6" style="animation-delay:135ms">
+            <p class="text-[11px] font-extrabold uppercase tracking-[.16em] text-amber-100">04 / Ethical scarcity & urgency</p>
+            <h3 class="mt-3 text-lg font-extrabold">A real reason to act</h3>
+            <p id="urgency" class="output-copy mt-3 text-sm"></p>
+            <p class="mt-3 text-[11px] leading-5 text-amber-100/45">Use only genuine capacity limits, start dates, or deadlines. No fake countdowns or invented stock numbers.</p>
+            <button class="secondary-btn mt-4 rounded-xl px-3 py-2 text-xs font-bold" type="button" data-copy="urgency">Copy urgency trigger</button>
+          </article>
+
+          <article class="result-card glass rounded-3xl p-5 sm:p-6" style="animation-delay:180ms">
+            <div class="flex flex-wrap items-center justify-between gap-3"><div><p class="eyebrow">05 / Copy-paste DM pitch</p><h3 class="mt-1 text-lg font-extrabold">Take it to the conversation.</h3></div><span class="text-xs text-white/35">Ready to personalise</span></div>
+            <div class="mt-5">
+              <div class="flex items-center justify-between gap-3"><p class="text-xs font-bold text-emerald-200">WhatsApp DM</p><button class="secondary-btn rounded-lg px-3 py-1.5 text-[11px] font-bold" type="button" data-copy="whatsapp">Copy WhatsApp</button></div>
+              <p id="whatsapp" class="output-copy mt-3 rounded-2xl border border-white/8 bg-black/20 p-4 text-sm"></p>
+            </div>
+            <div class="divider my-5"></div>
+            <div class="flex items-center justify-between gap-3"><p class="text-xs font-bold text-sky-200">X / Twitter DM</p><button class="secondary-btn rounded-lg px-3 py-1.5 text-[11px] font-bold" type="button" data-copy="xPitch">Copy X DM</button></div>
+            <p id="xPitch" class="output-copy mt-3 rounded-2xl border border-white/8 bg-black/20 p-4 text-sm"></p>
+          </article>
+          <p class="px-2 text-center text-[11px] leading-5 text-white/30">Use the drafts as a starting point. Make sure every feature, delivery promise, price, and deadline matches what you can genuinely provide.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Ecosystem cross-promotion: footer -->
+    <footer class="border-t border-white/10 py-7">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div><p class="text-sm font-extrabold">Palicho Studio Ecosystem</p><p class="mt-1 text-xs text-white/40">Useful tools. Clear offers. Better conversations.</p></div>
+        <nav aria-label="Palicho Studio Ecosystem footer links" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/55">
+          <a class="transition hover:text-white" href="https://github.io" target="_blank" rel="noopener noreferrer">Palicho AI ↗</a>
+          <a class="transition hover:text-white" href="https://netlify.app" target="_blank" rel="noopener noreferrer">SabiSales ↗</a>
+        </nav>
+      </div>
+      <div class="mt-6 flex flex-col gap-1 border-t border-white/5 pt-4 text-[10px] text-white/25 sm:flex-row sm:justify-between"><span>© <span id="year"></span> OfferForge AI</span><span>Independent offer builder · Inspired by the $100M Offers value equation</span></div>
+    </footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE = {
+        key: "offerforge.ai.apiKey",
+        provider: "offerforge.ai.provider",
+        remember: "offerforge.ai.remember",
+        model: "offerforge.ai.model"
+      };
+      const $ = (id) => document.getElementById(id);
+      const form = $("offerForm");
+      const aiEnabled = $("aiEnabled");
+      const aiControls = $("aiControls");
+      const provider = $("provider");
+      const apiKey = $("apiKey");
+      const model = $("model");
+      const rememberKey = $("rememberKey");
+      const generateBtn = $("generateBtn");
+      const generateLabel = $("generateLabel");
+      let toastTimer;
+
+      $("year").textContent = String(new Date().getFullYear());
+
+      function showToast(message) {
+        const toast = $("toast");
+        toast.textContent = message;
+        toast.classList.add("show");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2800);
+      }
+
+      function safeGet(key) {
+        try { return localStorage.getItem(key); } catch (_) { return null; }
+      }
+      function safeSet(key, value) {
+        try { localStorage.setItem(key, value); return true; } catch (_) { return false; }
+      }
+      function safeRemove(key) {
+        try { localStorage.removeItem(key); } catch (_) { /* storage may be unavailable */ }
+      }
+
+      function updateKeyStorage() {
+        if (rememberKey.checked) {
+          const key = apiKey.value.trim();
+          if (key) {
+            const saved = safeSet(STORAGE.key, key);
+            safeSet(STORAGE.remember, "true");
+            safeSet(STORAGE.provider, provider.value);
+            safeSet(STORAGE.model, model.value.trim());
+            $("keyStatus").textContent = saved ? "Key saved in this browser's localStorage." : "Could not access localStorage in this browser.";
+          } else {
+            safeSet(STORAGE.remember, "true");
+            $("keyStatus").textContent = "Remember is on. Enter a key to save it on this device.";
+          }
+        } else {
+          safeRemove(STORAGE.key);
+          safeRemove(STORAGE.remember);
+          safeRemove(STORAGE.provider);
+          safeRemove(STORAGE.model);
+          $("keyStatus").textContent = "Key is not being saved. It remains only in this page until you close it.";
+        }
+      }
+
+      function loadSavedSettings() {
+        const remember = safeGet(STORAGE.remember) === "true";
+        rememberKey.checked = remember;
+        if (remember) {
+          apiKey.value = safeGet(STORAGE.key) || "";
+          provider.value = safeGet(STORAGE.provider) || "gemini";
+          model.value = safeGet(STORAGE.model) || (provider.value === "openai" ? "gpt-6.2-astra" : "gemini-3.8-flash");
+          $("keyStatus").textContent = apiKey.value ? "A key is saved in this browser's localStorage." : "No key saved yet.";
+        }
+      }
+
+      function syncProviderDefaults(force) {
+        const next = provider.value === "openai" ? "gpt-6.2-astra" : "gemini-3.8-flash";
+        if (force || !model.value.trim() || model.value === "gemini-3.8-flash" || model.value === "gpt-6.2-astra") model.value = next;
+        if (rememberKey.checked) updateKeyStorage();
+      }
+
+      aiEnabled.addEventListener("change", () => {
+        aiControls.classList.toggle("hidden", !aiEnabled.checked);
+        generateLabel.textContent = aiEnabled.checked ? "Forge with custom AI" : "Forge my Grand Slam Offer";
+      });
+      provider.addEventListener("change", () => syncProviderDefaults(true));
+      apiKey.addEventListener("input", () => { if (rememberKey.checked) updateKeyStorage(); });
+      model.addEventListener("change", () => { if (rememberKey.checked) updateKeyStorage(); });
+      rememberKey.addEventListener("change", updateKeyStorage);
+      loadSavedSettings();
+
+      const clean = (value) => String(value || "").trim().replace(/\s+/g, " ");
+      const titleCaseStart = (value) => value ? value.charAt(0).toUpperCase() + value.slice(1) : value;
+
+      function outcomeFor(product) {
+        const p = product.toLowerCase();
+        if (/sticker|label|packaging|print/.test(p)) return "custom-branded visuals people remember";
+        if (/chatbot|chat bot|ai audit|automation|automate/.test(p)) return "a smoother, more responsive customer experience";
+        if (/web|website|landing page|design|branding/.test(p)) return "a polished online presence that builds trust and guides visitors to act";
+        if (/photo|video|content|social/.test(p)) return "consistent, on-brand content that is ready to share";
+        if (/coaching|consult|strategy|training/.test(p)) return "a clear plan and practical next steps toward their goal";
+        return `a clearer, more effective result from ${product.toLowerCase()}`;
+      }
+
+      function effortFor(product) {
+        const p = product.toLowerCase();
+        if (/web|website|landing page|design/.test(p)) return "the back-and-forth of organising a website project";
+        if (/sticker|label|print/.test(p)) return "the hassle of preparing files and coordinating print details";
+        if (/chatbot|chat bot|ai|automation/.test(p)) return "the complexity of mapping and checking an automated workflow";
+        if (/content|social|photo|video/.test(p)) return "the time spent planning, formatting, and preparing content";
+        return "the guesswork and admin that usually slow this work down";
+      }
+
+      function makeTemplateOffer(brief) {
+        const { product, customer, price, delivery } = brief;
+        const outcome = outcomeFor(product);
+        const effort = effortFor(product);
+        const audience = customer.toLowerCase();
+        const headline = `For ${audience}: get ${outcome} — without ${effort}, with ${product.toLowerCase()} delivered in ${delivery}.`;
+        const bonus1 = `Outcome Map: a simple one-page plan showing how the ${product.toLowerCase()} supports the result your customer wants, with the agreed priorities clearly listed.`;
+        const bonus2 = `Confidence Check: a kickoff review, shared checklist, and clear approval points so your customer knows what is included and how progress will be checked.`;
+        const bonus3 = `Fast-Start Pack: the key questions, assets, and next steps gathered upfront to reduce delays and help the first useful milestone happen sooner.`;
+        const bonus4 = `Done-With-You Handoff: a short walkthrough plus reusable notes or templates, so the customer can use and maintain what is delivered with less guesswork.`;
+        const guarantee = `The On-Brief Guarantee: If any agreed item is missing from the final ${product.toLowerCase()}, I will complete or correct that item at no extra cost before sign-off. One reasonable revision round is included, provided feedback is shared within the agreed review window. This covers delivery against the brief—not a promise of revenue, leads, or other results outside my control.`;
+        const urgency = `Capacity-based start: “I can reserve the next available ${delivery} project start for you when we confirm the brief and schedule. I only take on as many projects as I can deliver properly, so the next opening may be later.” Add a real calendar date or genuine slot count only after checking your schedule. No invented countdowns or false scarcity.`;
+        const whatsapp = `Hey! I noticed you’re working in ${audience}, and I thought this could be useful.\n\nI offer ${product.toLowerCase()} designed to help you get ${outcome}. It includes a clear outcome map, a confidence checklist, a fast-start pack, and a practical handoff so the process feels straightforward.\n\nThe price is ${price}, with delivery in ${delivery}. I also include an on-brief guarantee: anything missing from our agreed scope gets corrected before sign-off.\n\nWould you be open to a quick chat so I can understand what you need and confirm whether it’s a fit?`;
+        const xPitch = `Hey! I help ${audience} get ${outcome} with ${product.toLowerCase()}. Includes a clear plan, progress checklist, fast-start pack + handoff. ${price} · ${delivery}. Scope-backed guarantee included. Open to a quick chat to see if it fits?`;
+        return { headline, bonus1, bonus2, bonus3, bonus4, guarantee, urgency, whatsapp, xPitch };
+      }
+
+      function makePrompt(brief) {
+        return `Create one ethical, specific Grand Slam Offer for this business. Use the value equation: increase the dream outcome and perceived likelihood; reduce time delay and customer effort. Do not invent testimonials, credentials, results, stock limits, deadlines, or guarantees that cannot be controlled. Do not promise revenue or outcomes outside the seller's control. Keep every bonus practical and deliverable.\n\nBusiness brief:\nWhat is sold: ${brief.product}\nTarget customer: ${brief.customer}\nPrice: ${brief.price}\nDelivery time: ${brief.delivery}\n\nReturn ONLY valid JSON with exactly these string keys: headline, bonus1, bonus2, bonus3, bonus4, guarantee, urgency, whatsapp, xPitch. Four bonuses must map in order to dream outcome, perceived likelihood, zero time delay, and zero effort. Make the WhatsApp pitch warm and conversational, and the X pitch concise. The guarantee must cover agreed scope/delivery quality, not sales or revenue. Urgency must be explicitly capacity- or schedule-based and tell the seller to use only real availability.`;
+      }
+
+      async function askGemini(key, modelName, prompt) {
+        const response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+          body: JSON.stringify({ model: modelName || "gemini-3.8-flash", input: prompt, store: false })
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error?.message || `Gemini request failed (${response.status}).`);
+        const text = data.steps?.filter(step => step.type === "model_output")
+          .flatMap(step => step.content || [])
+          .filter(part => part.type === "text")
+          .map(part => part.text)
+          .join("\n");
+        if (!text) throw new Error("Gemini returned no text. Try again or use template mode.");
+        return text;
+      }
+
+      async function askOpenAI(key, modelName, prompt) {
+        const response = await fetch("https://api.openai.com/v1/responses", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": `Bearer ${key}` },
+          body: JSON.stringify({
+            model: modelName || "gpt-6.2-astra",
+            instructions: "You are an ethical direct-response offer strategist. Return valid JSON only. Never invent proof, fake scarcity, or guaranteed financial outcomes.",
+            input: prompt
+          })
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error?.message || `OpenAI request failed (${response.status}).`);
+        const text = data.output_text || (data.output || []).flatMap(item => item.content || [])
+          .filter(part => part.type === "output_text" || part.type === "text")
+          .map(part => part.text || "")
+          .join("\n");
+        if (!text) throw new Error("OpenAI returned no text. Try again or use template mode.");
+        return text;
+      }
+
+      function parseAIResult(raw) {
+        let candidate = raw.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+        try { return JSON.parse(candidate); } catch (_) {
+          const start = candidate.indexOf("{");
+          const end = candidate.lastIndexOf("}");
+          if (start >= 0 && end > start) return JSON.parse(candidate.slice(start, end + 1));
+          throw new Error("The AI response was not valid JSON. Try again or use template mode.");
+        }
+      }
+
+      const fields = ["headline", "bonus1", "bonus2", "bonus3", "bonus4", "guarantee", "urgency", "whatsapp", "xPitch"];
+      function normaliseAIResult(value, fallback) {
+        const result = {};
+        for (const field of fields) {
+          const text = typeof value?.[field] === "string" ? value[field].trim() : "";
+          result[field] = text || fallback[field];
+        }
+        return result;
+      }
+
+      function renderOffer(offer, modeName) {
+        for (const field of fields) $(field).textContent = offer[field];
+        $("emptyState").classList.add("hidden");
+        $("results").classList.remove("hidden");
+        $("modeBadge").textContent = modeName;
+        $("modeBadge").className = modeName === "CUSTOM AI" 
+          ? "rounded-full border border-violet-300/20 bg-violet-300/5 px-3 py-1.5 text-[10px] font-bold text-violet-200"
+          : "rounded-full border border-emerald-300/20 bg-emerald-300/5 px-3 py-1.5 text-[10px] font-bold text-emerald-200";
+        if (window.matchMedia("(max-width: 1023px)").matches) {
+          $("results").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      function getBrief() {
+        const brief = {
+          product: clean($("product").value),
+          customer: clean($("customer").value),
+          price: clean($("price").value),
+          delivery: clean($("delivery").value)
+        };
+        for (const [key, value] of Object.entries(brief)) {
+          if (!value) {
+            const ids = { product: "product", customer: "customer", price: "price", delivery: "delivery" };
+            $(ids[key]).focus();
+            throw new Error("Please complete all four offer details before generating.");
+          }
+        }
+        return brief;
+      }
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        let brief;
+        try { brief = getBrief(); } catch (error) { showToast(error.message); return; }
+        const fallback = makeTemplateOffer(brief);
+        const useAI = aiEnabled.checked && apiKey.value.trim();
+        generateBtn.disabled = true;
+        generateBtn.classList.add("opacity-70", "cursor-wait");
+        generateLabel.textContent = useAI ? "Creating your custom offer…" : "Building your offer…";
+        try {
+          if (useAI) {
+            if (rememberKey.checked) updateKeyStorage();
+            const prompt = makePrompt(brief);
+            const raw = provider.value === "openai"
+              ? await askOpenAI(apiKey.value.trim(), model.value.trim(), prompt)
+              : await askGemini(apiKey.value.trim(), model.value.trim(), prompt);
+            const aiOffer = normaliseAIResult(parseAIResult(raw), fallback);
+            renderOffer(aiOffer, "CUSTOM AI");
+            showToast("Your custom AI offer is ready.");
+          } else {
+            renderOffer(fallback, "TEMPLATE ENGINE");
+            if (aiEnabled.checked && !apiKey.value.trim()) showToast("No API key added — generated instantly with the built-in engine.");
+            else showToast("Your offer is ready. No API key needed.");
+          }
+        } catch (error) {
+          renderOffer(fallback, "TEMPLATE ENGINE");
+          showToast(`${error.message} Showing the ready-to-use template instead.`);
+        } finally {
+          generateBtn.disabled = false;
+          generateBtn.classList.remove("opacity-70", "cursor-wait");
+          generateLabel.textContent = aiEnabled.checked ? "Forge with custom AI" : "Forge my Grand Slam Offer";
+        }
+      });
+
+      function getCopyText(field) {
+        if (field === "stack") return [1,2,3,4].map((n) => `${String(n).padStart(2,"0")}. ${$("bonus" + n).textContent}`).join("\n\n");
+        return $(field)?.textContent || "";
+      }
+      async function copyText(text) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+          else {
+            const temp = document.createElement("textarea");
+            temp.value = text; temp.style.position = "fixed"; temp.style.opacity = "0";
+            document.body.appendChild(temp); temp.select();
+            const ok = document.execCommand("copy"); temp.remove();
+            if (!ok) throw new Error("Copy command was blocked");
+          }
+          showToast("Copied to clipboard.");
+        } catch (_) { showToast("Could not copy automatically. Select the text and copy it manually."); }
+      }
+      document.querySelectorAll("[data-copy]").forEach((button) => {
+        button.addEventListener("click", () => copyText(getCopyText(button.dataset.copy)));
+      });
+    })();
+  </script>
+</body>
+</html>
