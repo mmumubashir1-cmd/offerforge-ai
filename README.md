@@ -2,7 +2,7 @@
 
 Turn a product or service into a clear, value-stacked offer with a strong headline, practical bonuses, a scope-backed guarantee, ethical urgency, and ready-to-send outreach copy.
 
-**Live app:** https://github.io  
+**Live app:**   https://mmumubashir1-cmd.github.io/
 **Source code:** https://github.com/mmumubashir1-cmd/offerforge-ai
 
 ## What it does
